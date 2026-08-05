@@ -1,0 +1,125 @@
+<header class="encabezado">
+  <p>CATÁLOGO EN MYSQL</p>
+  <h1>Administración de productos</h1>
+</header>
+
+<div class="selector-vista">
+  <p-button
+    label="Tarjetas"
+    [outlined]="modoVista !== 'tarjetas'"
+    (onClick)="modoVista = 'tarjetas'"
+  />
+  <p-button
+    label="Tabla"
+    [outlined]="modoVista !== 'tabla'"
+    (onClick)="modoVista = 'tabla'"
+  />
+</div>
+
+<section class="filtro-categorias">
+  <label>Filtrar por categoría:</label>
+  <p-button label="Todas" [outlined]="categoriaSeleccionadaId !== null" (onClick)="categoriaSeleccionadaId = null" />
+  @for (cat of categorias; track cat.id) {
+    <p-button [label]="cat.nombre" [outlined]="categoriaSeleccionadaId !== cat.id" (onClick)="categoriaSeleccionadaId = cat.id" />
+  }
+</section>
+
+<section class="formulario-producto">
+  <input pInputText placeholder="Nombre" [(ngModel)]="formulario.nombre" />
+  <input
+    pInputText
+    placeholder="Descripción"
+    [(ngModel)]="formulario.descripcion"
+  />
+  <select [(ngModel)]="formulario.categoriaId">
+    <option [ngValue]="null">Sin categoría</option>
+    @for (cat of categorias; track cat.id) {
+      <option [ngValue]="cat.id">{{ cat.nombre }}</option>
+    }
+  </select>
+  <input
+    pInputText
+    type="number"
+    min="1"
+    placeholder="Precio"
+    [(ngModel)]="formulario.precio"
+  />
+
+  <p-button
+    [label]="productoEditandoId !== null ? 'Actualizar' : 'Guardar'"
+    (onClick)="guardarProducto()"
+    [disabled]="
+      !formulario.nombre.trim() ||
+      !formulario.descripcion.trim() ||
+      formulario.precio <= 0
+    "
+  />
+
+  @if (productoEditandoId !== null) {
+    <p-button
+      label="Cancelar"
+      severity="secondary"
+      [outlined]="true"
+      (onClick)="cancelarEdicion()"
+    />
+  }
+</section>
+
+@if (mensajeError) {
+  <p class="error">{{ mensajeError }}</p>
+}
+
+@if (modoVista === 'tarjetas') {
+  <section class="cuadricula">
+    @for (producto of productosFiltrados; track producto.id) {
+      <app-tarjeta-producto
+        [producto]="producto"
+        [categoriaNombre]="categoriaMap[producto.categoriaId ?? 0] || null"
+      />
+    } @empty {
+      <p>No hay productos registrados.</p>
+    }
+  </section>
+} @else {
+  <p-table [value]="productosFiltrados" [loading]="cargando">
+    <ng-template #header>
+      <tr>
+        <th>Nombre</th>
+        <th>Descripción</th>
+        <th>Precio</th>
+        <th>Acciones</th>
+      </tr>
+    </ng-template>
+
+    <ng-template #body let-producto>
+      <tr>
+        <td>{{ producto.nombre }}</td>
+        <td>{{ producto.descripcion }}</td>
+        <td>{{ producto.precio | currency: 'MXN' }}</td>
+        <td class="acciones">
+          <a [routerLink]="['/productos', producto.id]" pButton>
+            <span pButtonLabel>Ver</span>
+          </a>
+          <p-button
+            label="Editar"
+            severity="secondary"
+            [outlined]="true"
+            (onClick)="editarProducto(producto)"
+          />
+          <p-button
+            label="Eliminar"
+            severity="danger"
+            [outlined]="true"
+            (onClick)="eliminarProducto(producto.id)"
+          />
+        </td>
+      </tr>
+    </ng-template>
+
+    <ng-template #emptymessage>
+      <tr>
+        <td colspan="4">No hay productos registrados.</td>
+      </tr>
+    </ng-template>
+  </p-table>
+}

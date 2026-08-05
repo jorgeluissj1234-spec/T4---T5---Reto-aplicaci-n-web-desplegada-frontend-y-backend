@@ -1,0 +1,38 @@
+<p-toolbar>
+  <ng-template #start>
+    <a class="marca" routerLink="/">Catálogo Angular</a>
+  </ng-template>
+
+  <ng-template #end>
+    <nav aria-label="Navegación principal">
+      <a
+        routerLink="/"
+        routerLinkActive="activo"
+        [routerLinkActiveOptions]="{ exact: true }"
+        pButton
+      >
+        <span pButtonLabel>Inicio</span>
+      </a>
+
+      <a routerLink="/productos" routerLinkActive="activo" pButton>
+        <span pButtonLabel>Productos</span>
+      </a>
+
+      <a routerLink="/galeria" routerLinkActive="activo" pButton>
+        <span pButtonLabel>Galeria</span>
+      </a>
+
+      <a routerLink="/categorias" routerLinkActive="activo" pButton>
+        <span pButtonLabel>Categorías</span>
+      </a>
+
+      <a routerLink="/contacto" routerLinkActive="activo" pButton>
+        <span pButtonLabel>Contacto</span>
+      </a>
+
+      <a routerLink="/favoritos" routerLinkActive="activo" pButton>
+        <span pButtonLabel>Favoritos</span>
+      </a>
+    </nav>
+  </ng-template>
+</p-toolbar>

@@ -1,0 +1,56 @@
+<h1>Bienvenido a mi app web muejejeje quiubo {{nombre}}</h1>
+<button (click)="saludar()">Saludar</button>
+<br>
+<input  type="text">
+<br>
+<button (click)="cambiarTextoBoton()">{{boton}}</button>
+<br>
+<br>
+<button (click)="encojerImagen()">Encojer</button>
+<button (click)="agrandarImagen()">Agrandar</button>
+<br>
+<img [style.width.px]="ancho" [style.height.px]="alto" [src]="imagen">
+
+<h2 [style.color]="color">Cambio de color</h2>
+<input type="color" [(ngModel)]="color">
+
+<h3>Me llamo {{nombre}}</h3>
+<input type="text" [(ngModel)]="nombre">
+
+
+<button (click)="mostrar=!mostrar">
+  Cambiar
+</button>
+
+@if(mostrar){
+  <h3>ocultable {{nombre}}</h3>
+}
+
+<br>
+
+<ul>
+  @for(alumno of alumnos; track alumno){
+    <li>{{alumno}}</li>
+  }
+</ul>
+<br>
+<input type="text" [(ngModel)]="nuevo">
+<button (click)="agregarNuevo()">
+  Insertar nuevo
+</button>
+<br>
+
+<h2 [class.rojoGrande]="activar"
+    [class.azulChico]="!activar">
+    Estado</h2>
+
+<input [(ngModel)]="nombre" (keyup.enter)="saludar()">
+<p>{{texto}}</p>
+
+<button (click)="guardar=!guardar" [disabled]="!guardar">
+  Guardar
+</button>
+<br>
+
+<input type="contenido" (change)="actualizar($event)">
+<p>{{contenido}}</p>

@@ -1,0 +1,17 @@
+header.encabezado { margin-bottom: 1rem; }
+.selector-categorias { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-bottom: 1rem; }
+.selector-categorias h2 { width: 100%; margin: 0; }
+.cuadricula { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+.administracion-categoria { display: grid; gap: 1rem; padding: 1rem; margin-bottom: 1.5rem; border: 1px solid #d1d5db; border-radius: .75rem; }
+.administracion-categoria h2, .administracion-categoria h3 { margin: 0; }
+.asignar-producto { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.asignar-producto label { width: 100%; }
+.asignar-producto select { min-width: 15rem; padding: .5rem; }
+.productos-asignados { display: grid; gap: .5rem; }
+.producto-asignado { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .5rem 0; border-bottom: 1px solid #e5e7eb; }
+.formulario-categoria { display: none; }
+.formulario-dialogo { display: grid; gap: .5rem; min-width: min(28rem, 75vw); }
+.formulario-dialogo select { min-height: 10rem; padding: .5rem; }
+.formulario-dialogo small { color: #4b5563; }
+.error { color: #c00; }
+.acciones { display:flex; gap:.4rem; }

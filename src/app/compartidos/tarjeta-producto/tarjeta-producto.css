@@ -1,0 +1,49 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+:host ::ng-deep .p-card {
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+:host ::ng-deep .p-card:hover {
+  transform: translateY(-2px);
+}
+
+:host ::ng-deep .producto-favorito-activo .p-card {
+  background: rgba(6, 95, 70, 0.12);
+  border: 1px solid rgba(6, 95, 70, 0.35);
+  box-shadow: 0 0 0 1px rgba(6, 95, 70, 0.25);
+}
+
+:host ::ng-deep .producto-favorito-activo .p-card::after {
+  content: '✓';
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 1.8rem;
+  height: 1.8rem;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: #065f46;
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 4px 10px rgba(6, 95, 70, 0.2);
+}
+
+p {
+  min-height: 3rem;
+  color: #4b5563;
+  line-height: 1.5;
+}
+
+.acciones-tarjeta {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}

@@ -1,0 +1,28 @@
+<p-card [header]="producto.nombre" [class]="esFavorito() ? 'producto-favorito-activo' : ''">
+  <p>{{ producto.descripcion }}</p>
+  <p *ngIf="categoriaNombre">
+    <small class="categoria">{{ categoriaNombre }}</small>
+  </p>
+
+  <p-tag
+    severity="success"
+    [rounded]="true"
+    [value]="' $' + producto.precio.toLocaleString('es-MX')"
+  />
+
+  <ng-template #footer>
+    <div class="acciones-tarjeta">
+      <a [routerLink]="['/productos', producto.id]" pButton>
+        <span pButtonLabel>Ver detalle</span>
+      </a>
+
+      <p-button
+        [label]="esFavorito() ? 'Favorito' : 'Agregar'"
+        [icon]="esFavorito() ? 'pi pi-check' : 'pi pi-heart'"
+        [severity]="esFavorito() ? 'success' : 'secondary'"
+        [outlined]="!esFavorito()"
+        (onClick)="agregarAFavoritos()"
+      />
+    </div>
+  </ng-template>
+</p-card>

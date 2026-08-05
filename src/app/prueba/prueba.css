@@ -1,0 +1,17 @@
+h1 {
+    color: chocolate
+}
+button {
+    border-style: dashed;
+    font-size: 20px;
+}
+
+.rojoGrande{
+    color:red;
+    font-size: 64px;
+}
+
+.azulChico{
+    color: blue;
+    font-size: 10px;
+}
